@@ -6,6 +6,8 @@ import org.example.model.Cliente;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
+import java.util.List;
+
 public class HibernateService {
     public void guardarClienteConCita(
             Cliente cliente,
@@ -67,6 +69,29 @@ public class HibernateService {
             cita.setCliente(cliente);
 
             tx.commit();
+        }
+    }
+
+    public List<Cita> citasCaras(
+            Double importeMinimo) {
+
+        try(Session session =
+                    SessionFactoryProvider
+                            .getFactory()
+                            .openSession()) {
+
+            return session
+                    .createQuery(
+                            """
+                            FROM Cita c
+                            WHERE c.importe > :importe
+                            ORDER BY c.importe DESC
+                            """,
+                            Cita.class)
+                    .setParameter(
+                            "importe",
+                            importeMinimo)
+                    .list();
         }
     }
 }
