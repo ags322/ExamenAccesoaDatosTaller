@@ -1,6 +1,7 @@
 package org.example.Services;
 
 import org.example.config.ConexionBD;
+import org.example.model.Cita;
 import org.example.model.Cliente;
 
 import java.sql.Connection;
@@ -97,6 +98,85 @@ public class JdbcService {
         return insertados;
     }
 
+    public void registrarCita(
+            int idCliente,
+            Cita cita) {
+
+        try(Connection con =
+                    ConexionBD.getConnection()) {
+
+            con.setAutoCommit(false);
+
+            try {
+
+                PreparedStatement ps1 =
+                        con.prepareStatement(
+                                """
+                                INSERT INTO cita
+                                (
+                                fecha,
+                                motivo,
+                                importe,
+                                cliente_id
+                                )
+                                VALUES
+                                (?,?,?,?)
+                                """
+                        );
+
+                ps1.setDate(
+                        1,
+                        java.sql.Date.valueOf(
+                                cita.getFecha()));
+
+                ps1.setString(
+                        2,
+                        cita.getMotivo());
+
+                ps1.setDouble(
+                        3,
+                        cita.getImporte());
+
+                ps1.setInt(
+                        4,
+                        idCliente);
+
+                ps1.executeUpdate();
+
+                PreparedStatement ps2 =
+                        con.prepareStatement(
+                                """
+                                UPDATE cliente
+                                SET ultima_cita = ?
+                                WHERE id = ?
+                                """
+                        );
+
+                ps2.setDate(
+                        1,
+                        java.sql.Date.valueOf(
+                                cita.getFecha()));
+
+                ps2.setInt(
+                        2,
+                        idCliente);
+
+                ps2.executeUpdate();
+
+                con.commit();
+
+            } catch (Exception e) {
+
+                con.rollback();
+
+                throw e;
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     public void facturacionPorCliente() {
 
         String sql =
@@ -133,4 +213,5 @@ public class JdbcService {
             e.printStackTrace();
         }
     }
+
 }
