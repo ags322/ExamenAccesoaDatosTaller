@@ -27,4 +27,20 @@ public class HibernateService {
             tx.commit();
         }
     }
+
+    public Cliente buscarFichaCompleta(
+            Integer idCliente) {
+
+        try(Session session =
+                    SessionFactoryProvider
+                            .getFactory()
+                            .openSession()) {
+
+            return session.find(
+                    Cliente.class,
+                    idCliente);
+        }
+    }
+
+
 }
