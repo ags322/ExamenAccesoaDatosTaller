@@ -39,28 +39,46 @@ public class FicherosService {
             LocalDate fecha,
             List<Cliente> clientes) {
 
-        try(BufferedWriter bw = new BufferedWriter(new FileWriter("agenda.txt"))) {
+        try (BufferedWriter bw =
+                     new BufferedWriter(
+                             new FileWriter("agenda.txt"))) {
 
             clientes.stream()
-                    .flatMap(c -> c.getCitas()
-                    .stream())
-                    .filter(c -> c.getFecha().equals(fecha))
-                    .sorted(Comparator.comparing(c -> c.getCliente().getNombre()))
+
+                    .flatMap(c ->
+                            c.getCitas().stream())
+
+                    .filter(c ->
+                            c.getFecha().equals(fecha))
+
+                    .sorted(
+                            Comparator.comparing(
+                                    c ->
+                                            c.getCliente()
+                                                    .getNombre()))
+
                     .forEach(cita -> {
+
                         try {
 
-                            bw.write(cita.getCliente().getNombre());
+                            bw.write(
+                                    cita.getCliente()
+                                            .getNombre());
+
                             bw.newLine();
-                            bw.write(cita.getMotivo());
+
+                            bw.write(
+                                    cita.getMotivo());
+
                             bw.newLine();
                             bw.newLine();
 
-                        } catch(Exception e) {
+                        } catch (Exception e) {
                             e.printStackTrace();
                         }
                     });
 
-        } catch(Exception e) {
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }

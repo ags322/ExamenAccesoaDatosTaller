@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "citas")
+@Table(name = "cita")
 public class Cita {
 
     @Id
@@ -20,6 +20,9 @@ public class Cita {
     @ManyToOne
     @JoinColumn(name = "cliente_id")
     private Cliente cliente;
+
+    public Cita() {
+    }
 
     public Integer getId() {
         return id;
@@ -59,16 +62,5 @@ public class Cita {
 
     public void setCliente(Cliente cliente) {
         this.cliente = cliente;
-    }
-
-    @Override
-    public String toString() {
-        return "Cita{" +
-                "id=" + id +
-                ", fecha=" + fecha +
-                ", motivo='" + motivo + '\'' +
-                ", importe=" + importe +
-                ", cliente=" + cliente +
-                '}';
     }
 }
