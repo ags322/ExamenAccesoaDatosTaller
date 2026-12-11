@@ -96,4 +96,41 @@ public class JdbcService {
 
         return insertados;
     }
+
+    public void facturacionPorCliente() {
+
+        String sql =
+                """
+                SELECT
+                c.id,
+                c.nombre,
+                SUM(ci.importe) AS total
+                FROM cliente c
+                JOIN cita ci
+                ON c.id = ci.cliente_id
+                GROUP BY c.id,c.nombre
+                """;
+
+        try(Connection con =
+                    ConexionBD.getConnection();
+            PreparedStatement ps =
+                    con.prepareStatement(sql);
+            ResultSet rs =
+                    ps.executeQuery()) {
+
+            while(rs.next()) {
+
+                System.out.println(
+                        rs.getInt("id")
+                                + " "
+                                + rs.getString("nombre")
+                                + " "
+                                + rs.getDouble("total")
+                );
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }
