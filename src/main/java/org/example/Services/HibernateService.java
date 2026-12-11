@@ -42,5 +42,31 @@ public class HibernateService {
         }
     }
 
+    public void moverCita(
+            Integer idCita,
+            Integer idClienteNuevo) {
 
+        try(Session session =
+                    SessionFactoryProvider
+                            .getFactory()
+                            .openSession()) {
+
+            Transaction tx =
+                    session.beginTransaction();
+
+            Cita cita =
+                    session.find(
+                            Cita.class,
+                            idCita);
+
+            Cliente cliente =
+                    session.find(
+                            Cliente.class,
+                            idClienteNuevo);
+
+            cita.setCliente(cliente);
+
+            tx.commit();
+        }
+    }
 }
