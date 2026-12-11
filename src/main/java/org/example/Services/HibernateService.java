@@ -1,4 +1,30 @@
 package org.example.Services;
 
+import org.example.config.SessionFactoryProvider;
+import org.example.model.Cita;
+import org.example.model.Cliente;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+
 public class HibernateService {
+    public void guardarClienteConCita(
+            Cliente cliente,
+            Cita cita) {
+
+        try(Session session =
+                    SessionFactoryProvider
+                            .getFactory()
+                            .openSession()) {
+
+            Transaction tx =
+                    session.beginTransaction();
+
+            cliente.getCitas().add(cita);
+            cita.setCliente(cliente);
+
+            session.persist(cliente);
+
+            tx.commit();
+        }
+    }
 }
